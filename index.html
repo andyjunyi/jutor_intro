@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jutor 英語學習資源總覽</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap');
+
+    :root {
+      --pink:   #FF6B9D;
+      --orange: #FF9A3C;
+      --yellow: #FFD93D;
+      --green:  #6BCB77;
+      --teal:   #4ECDC4;
+      --blue:   #4D96FF;
+      --purple: #9B59B6;
+      --indigo: #5C6BC0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── 漂浮裝飾泡泡 ── */
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0%   { transform: translateY(110vh) scale(0.8); opacity: 0.08; }
+      100% { transform: translateY(-10vh)  scale(1.2); opacity: 0; }
+    }
+
+    /* ── Hero Header ── */
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+    .logo-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 24px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(255,107,157,0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.05); }
+    }
+    header h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    header h1 .highlight {
+      background: linear-gradient(90deg, var(--yellow), var(--orange), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p.subtitle {
+      margin-top: 16px;
+      font-size: 1.15rem;
+      opacity: 0.85;
+      max-width: 560px;
+      margin-inline: auto;
+      line-height: 1.7;
+    }
+
+    /* ── Stars decoration ── */
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 1.4rem;
+    }
+
+    /* ── Section Labels ── */
+    .section-label {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 1100px;
+      margin: 50px auto 20px;
+      padding: 0 24px;
+    }
+    .section-label .tag {
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 6px 20px;
+      border-radius: 50px;
+      color: #fff;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    }
+    .section-label hr {
+      flex: 1;
+      border: none;
+      height: 2px;
+      border-radius: 2px;
+      opacity: 0.3;
+    }
+
+    /* ── Cards Grid ── */
+    .grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ── Single Card ── */
+    .card {
+      position: relative;
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .card:hover::before { opacity: 1; }
+
+    /* Color accent stripe on left */
+    .card .stripe {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      border-radius: 24px 0 0 24px;
+    }
+
+    /* Emoji icon */
+    .card .icon {
+      font-size: 2.8rem;
+      margin-bottom: 14px;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+
+    /* Number badge */
+    .card .num {
+      position: absolute;
+      top: 20px; right: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      opacity: 0.5;
+      letter-spacing: 1px;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .card p {
+      font-size: 0.93rem;
+      opacity: 0.8;
+      line-height: 1.7;
+    }
+
+    /* Tags row */
+    .card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .card .tag-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* CTA arrow */
+    .card .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      opacity: 0.85;
+      transition: gap 0.2s;
+    }
+    .card:hover .cta { gap: 10px; }
+
+    /* ── Color themes per card ── */
+    .c-pink   .stripe { background: var(--pink); }
+    .c-pink   .cta    { color: var(--pink); }
+    .c-pink   .tag-chip { border-color: var(--pink); color: var(--pink); }
+
+    .c-orange .stripe { background: var(--orange); }
+    .c-orange .cta    { color: var(--orange); }
+    .c-orange .tag-chip { border-color: var(--orange); color: var(--orange); }
+
+    .c-yellow .stripe { background: var(--yellow); }
+    .c-yellow .cta    { color: var(--yellow); }
+    .c-yellow .tag-chip { border-color: var(--yellow); color: var(--yellow); }
+
+    .c-green  .stripe { background: var(--green); }
+    .c-green  .cta    { color: var(--green); }
+    .c-green  .tag-chip { border-color: var(--green); color: var(--green); }
+
+    .c-teal   .stripe { background: var(--teal); }
+    .c-teal   .cta    { color: var(--teal); }
+    .c-teal   .tag-chip { border-color: var(--teal); color: var(--teal); }
+
+    .c-blue   .stripe { background: var(--blue); }
+    .c-blue   .cta    { color: var(--blue); }
+    .c-blue   .tag-chip { border-color: var(--blue); color: var(--blue); }
+
+    .c-purple .stripe { background: var(--purple); }
+    .c-purple .cta    { color: var(--purple); }
+    .c-purple .tag-chip { border-color: var(--purple); color: var(--purple); }
+
+    .c-indigo .stripe { background: var(--indigo); }
+    .c-indigo .cta    { color: var(--indigo); }
+    .c-indigo .tag-chip { border-color: var(--indigo); color: var(--indigo); }
+
+    /* ── Featured (wider) card ── */
+    .card.wide {
+      grid-column: span 2;
+    }
+    @media (max-width: 720px) {
+      .card.wide { grid-column: span 1; }
+    }
+
+    /* ── YouTube special card ── */
+    .card.yt-card {
+      background: linear-gradient(135deg, rgba(255,0,0,0.15), rgba(255,100,100,0.08));
+      border-color: rgba(255,80,80,0.3);
+    }
+    .card.yt-card .stripe { background: #FF4444; }
+    .card.yt-card .cta    { color: #FF6666; }
+    .card.yt-card .tag-chip { border-color: #FF6666; color: #FF6666; }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 30px 20px 50px;
+      opacity: 0.5;
+      font-size: 0.85rem;
+    }
+
+    /* ── Scroll reveal animation ── */
+    .card {
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card:nth-child(1)  { animation-delay: 0.05s; }
+    .card:nth-child(2)  { animation-delay: 0.10s; }
+    .card:nth-child(3)  { animation-delay: 0.15s; }
+    .card:nth-child(4)  { animation-delay: 0.20s; }
+    .card:nth-child(5)  { animation-delay: 0.25s; }
+    .card:nth-child(6)  { animation-delay: 0.30s; }
+    .card:nth-child(7)  { animation-delay: 0.35s; }
+  </style>
+</head>
+<body>
+
+<!-- 漂浮泡泡背景 -->
+<div class="bubbles" id="bubbles"></div>
+
+<!-- ────── Hero ────── -->
+<header>
+  <div class="logo-badge">✦ Jutor AI · 國中英語特訓 ✦</div>
+  <h1>
+    英語會考<br>
+    <span class="highlight">全攻略資源</span>
+  </h1>
+  <p class="subtitle">
+    AI 陪你練口說、聽力、單字、文法！<br>
+    用最有趣的方式，征服英語會考 🎯
+  </p>
+  <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+</header>
+
+<!-- ────── 口說練習 ────── -->
+<div class="section-label">
+  <div class="tag" style="background: linear-gradient(135deg, var(--pink), var(--orange));">🎙️ 口說練習</div>
+  <hr style="background: var(--pink);" />
+</div>
+
+<div class="grid">
+
+  <a href="https://www.jutor.ai/event/speak/sentence/index.html" target="_blank" class="card c-pink">
+    <div class="stripe"></div>
+    <span class="num">01</span>
+    <span class="icon">🎤</span>
+    <h2>單句跟讀</h2>
+    <p>跟著 AI 一句一句練習英文發音！系統會即時評分你的發音，還能調整播放速度，從慢速到正常速度循序漸進。</p>
+    <div class="tags">
+      <span class="tag-chip">AI 發音評分</span>
+      <span class="tag-chip">跟讀訓練</span>
+      <span class="tag-chip">速度調整</span>
+    </div>
+    <div class="cta">立即練習 →</div>
+  </a>
+
+  <a href="https://www.jutor.ai/event/speak/passage/index.html" target="_blank" class="card c-orange">
+    <div class="stripe"></div>
+    <span class="num">02</span>
+    <span class="icon">📖</span>
+    <h2>文章跟讀</h2>
+    <p>挑戰整篇英文短文朗讀！可選擇男聲或女聲美式英語示範，AI 即時分析發音品質，幫你聽起來像外國人！</p>
+    <div class="tags">
+      <span class="tag-chip">段落朗讀</span>
+      <span class="tag-chip">美式發音</span>
+      <span class="tag-chip">難度分級</span>
+    </div>
+    <div class="cta">開始朗讀 →</div>
+  </a>
+
+</div>
+
+<!-- ────── 聽力練習 ────── -->
+<div class="section-label">
+  <div class="tag" style="background: linear-gradient(135deg, var(--teal), var(--blue));">🎧 聽力練習</div>
+  <hr style="background: var(--teal);" />
+</div>
+
+<div class="grid">
+
+  <a href="https://www.jutor.ai/jutor/junior-school/listening" target="_blank" class="card wide c-teal">
+    <div class="stripe"></div>
+    <span class="num">03</span>
+    <span class="icon">🎧</span>
+    <h2>會考聽力測驗練習</h2>
+    <p>模擬真實會考聽力題型，搭配 AI 即時回饋！涵蓋對話理解、圖片選擇等多種題型，幫你在考場上耳力全開、答題如飛。結合 12 年以上的教學經驗，是備考聽力的最強夥伴。</p>
+    <div class="tags">
+      <span class="tag-chip">會考題型</span>
+      <span class="tag-chip">AI 即時回饋</span>
+      <span class="tag-chip">模擬考場</span>
+      <span class="tag-chip">教師設計</span>
+    </div>
+    <div class="cta">馬上挑戰 →</div>
+  </a>
+
+</div>
+
+<!-- ────── 單字練習 ────── -->
+<div class="section-label">
+  <div class="tag" style="background: linear-gradient(135deg, var(--yellow), var(--green));">📚 單字練習</div>
+  <hr style="background: var(--yellow);" />
+</div>
+
+<div class="grid">
+
+  <a href="https://www.jutor.ai/event/wordgym/index.html" target="_blank" class="card c-yellow">
+    <div class="stripe"></div>
+    <span class="num">04</span>
+    <span class="icon">💪</span>
+    <h2>單字健身坊</h2>
+    <p>把背單字變成健身訓練！透過互動題組反覆強化記憶，每天做幾組「單字訓練」，讓單字牢牢記在腦袋裡，再也不會忘！</p>
+    <div class="tags">
+      <span class="tag-chip">互動練習</span>
+      <span class="tag-chip">記憶強化</span>
+      <span class="tag-chip">闖關模式</span>
+    </div>
+    <div class="cta">開始鍛鍊 →</div>
+  </a>
+
+  <a href="https://www.jutor.ai/event/vocabloop/index.html" target="_blank" class="card c-green">
+    <div class="stripe"></div>
+    <span class="num">05</span>
+    <span class="icon">🔄</span>
+    <h2>單字時光屋</h2>
+    <p>用「間隔重複」科學記憶法幫你背單字！系統自動排程複習時間，在你快忘掉的時候準時提醒，讓你花最少時間，記最多單字！</p>
+    <div class="tags">
+      <span class="tag-chip">間隔重複</span>
+      <span class="tag-chip">智慧排程</span>
+      <span class="tag-chip">高效記憶</span>
+    </div>
+    <div class="cta">進入時光屋 →</div>
+  </a>
+
+  <a href="https://www.jutor.ai/event/vocab/junior300/index.html" target="_blank" class="card c-blue">
+    <div class="stripe"></div>
+    <span class="num">06</span>
+    <span class="icon">🌱</span>
+    <h2>會考核心 300</h2>
+    <p>會考必考的 300 個核心單字，完全掌握就穩贏一半！每個單字都有例句和練習，從基礎打穩，讓你在會考中不失分！</p>
+    <div class="tags">
+      <span class="tag-chip">核心必考</span>
+      <span class="tag-chip">300 單字</span>
+      <span class="tag-chip">入門款</span>
+    </div>
+    <div class="cta">開始學習 →</div>
+  </a>
+
+  <a href="https://www.jutor.ai/event/vocab/junior450/index.html" target="_blank" class="card c-purple">
+    <div class="stripe"></div>
+    <span class="num">07</span>
+    <span class="icon">🚀</span>
+    <h2>會考鞏固 450</h2>
+    <p>在核心 300 的基礎上再進階！掌握這 450 個單字，讓你的英語實力更上一層樓，衝向更高的會考分數！</p>
+    <div class="tags">
+      <span class="tag-chip">進階挑戰</span>
+      <span class="tag-chip">450 單字</span>
+      <span class="tag-chip">鞏固實力</span>
+    </div>
+    <div class="cta">接受挑戰 →</div>
+  </a>
+
+</div>
+
+<!-- ────── 文法 & 綜合 ────── -->
+<div class="section-label">
+  <div class="tag" style="background: linear-gradient(135deg, var(--indigo), var(--purple));">📝 文法 & 綜合</div>
+  <hr style="background: var(--indigo);" />
+</div>
+
+<div class="grid">
+
+  <a href="https://www.jutor.ai/event/grammar/junior/index.html" target="_blank" class="card c-indigo">
+    <div class="stripe"></div>
+    <span class="num">08</span>
+    <span class="icon">📐</span>
+    <h2>國中會考文法</h2>
+    <p>國中英語所有重要文法都在這裡！從時態、句型到特殊結構，清楚分類、大量例題，讓你輕鬆搞懂文法規則，寫題目再也不猜了！</p>
+    <div class="tags">
+      <span class="tag-chip">完整文法</span>
+      <span class="tag-chip">例題練習</span>
+      <span class="tag-chip">會考對應</span>
+    </div>
+    <div class="cta">征服文法 →</div>
+  </a>
+
+  <a href="https://andyjunyi.github.io/voc-935/" target="_blank" class="card c-teal">
+    <div class="stripe"></div>
+    <span class="num">09</span>
+    <span class="icon">🏆</span>
+    <h2>國中會考單字 935</h2>
+    <p>會考英語必備 935 個單字全收錄！32 天計畫帶你系統性完整記完，5 種學習模式（單字表、字卡、翻譯、選擇題、句子翻譯）輪番上陣，讓背單字不再痛苦！</p>
+    <div class="tags">
+      <span class="tag-chip">935 完整單字</span>
+      <span class="tag-chip">32天計畫</span>
+      <span class="tag-chip">5種模式</span>
+    </div>
+    <div class="cta">全部搞定 →</div>
+  </a>
+
+  <a href="https://www.youtube.com/playlist?list=PL9EijNLnb2m4GXPFsZeZOcizJew19CiDo" target="_blank" class="card yt-card">
+    <div class="stripe"></div>
+    <span class="num">10</span>
+    <span class="icon">▶️</span>
+    <h2>基礎單字 935 YouTube 影片</h2>
+    <p>搭配影片一起學！YouTube 播放清單完整收錄 935 個單字的講解影片，通勤、睡前隨時都能看，讓耳朵也跟著背單字！</p>
+    <div class="tags">
+      <span class="tag-chip">YouTube 影片</span>
+      <span class="tag-chip">隨時觀看</span>
+      <span class="tag-chip">聽覺學習</span>
+    </div>
+    <div class="cta">開始觀看 →</div>
+  </a>
+
+</div>
+
+<footer>
+  <p>💡 由 Jutor AI 提供 · 為台灣國中生打造的英語學習平台</p>
+  <p style="margin-top:6px;">加油！你距離英語會考滿分，只差開始而已 🎉</p>
+</footer>
+
+<script>
+  // 產生漂浮泡泡
+  const container = document.getElementById('bubbles');
+  const colors = ['#FF6B9D','#FF9A3C','#FFD93D','#6BCB77','#4ECDC4','#4D96FF','#9B59B6','#5C6BC0'];
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = Math.random() * 120 + 40;
+    b.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      background:${colors[i % colors.length]};
+      animation-duration:${Math.random() * 14 + 10}s;
+      animation-delay:${Math.random() * 10}s;
+    `;
+    container.appendChild(b);
+  }
+</script>
+</body>
+</html>
